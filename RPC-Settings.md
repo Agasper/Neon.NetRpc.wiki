@@ -1,5 +1,3 @@
-# RpcConfiguration
-
 **DefaultExecutionTimeout** - timeout in milliseconds after which you will get TimeoutException on any Execute method. That doesn't mean method was not executed, that just means we can't wait more (default: -1|infinite)
 
 **OrderedExecution** - if true all method executions gonna be queued, if false all method executions can do simultaneously (default: false)
@@ -43,4 +41,5 @@ or
 
 ## Network parameters
 
-RPC configuration classes have a lot of network parameters listed here [Networking configuration](https://github.com/Agasper/Neon.NetRpc/wiki/Networking-configuration)
+RPC configuration classes have a lot of network parameters listed here [Networking configuration](https://github.com/Agasper/Neon.NetRpc/wiki/TCP-Networking-configuration)
+(https://github.com/Agasper/Neon.NetRpc/wiki/UDP-Networking-configuration)
