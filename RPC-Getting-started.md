@@ -64,10 +64,75 @@ Trace.Assert(reversedString == "tset");
 ## Session
 
 ```client.Session``` is a your RPC session, and it has two main ways to execute remoting method:
-* Execute - executes remoting method and awaiting for the result (even it's a void method)
-* Send - executes remoting method but no waiting for the result, just waiting until send I/O operation completed
 
-by the server side you can you Execute/Send as well doing ```this.Send``` whenever you want
+### Execute 
+Executes remoting method and awaiting for the result (even it's a void method). Method have different depends on method arguments and returning type
+
+```C#
+//to execute void methods without arguments
+public virtual Task ExecuteAsync(int methodIdentity);
+public virtual Task ExecuteAsync(string methodIdentity);
+public virtual Task ExecuteAsync(int methodIdentity, ExecutionOptions options);
+public virtual Task ExecuteAsync(string methodIdentity, ExecutionOptions options);
+//to execute void methods with an argument
+public virtual Task ExecuteAsync<A>(int methodIdentity, A arg);
+public virtual Task ExecuteAsync<A>(string methodIdentity, A arg);
+public virtual Task ExecuteAsync<A>(int methodIdentity, A arg, ExecutionOptions options);
+public virtual Task ExecuteAsync<A>(string methodIdentity, A arg, ExecutionOptions options);
+//to execute methods with return value without arguments
+public virtual Task<R> ExecuteAsync<R>(int methodIdentity);
+public virtual Task<R> ExecuteAsync<R>(string methodIdentity);
+public virtual Task<R> ExecuteAsync<R>(int methodIdentity, ExecutionOptions options);
+public virtual Task<R> ExecuteAsync<R>(string methodIdentity, ExecutionOptions options);
+//to execute methods with return value with arguments
+public virtual Task<R> ExecuteAsync<R, A>(int methodIdentity, A arg);
+public virtual Task<R> ExecuteAsync<R, A>(string methodIdentity, A arg);
+public virtual Task<R> ExecuteAsync<R, A>(int methodIdentity, A arg, ExecutionOptions options);
+public virtual Task<R> ExecuteAsync<R, A>(string methodIdentity, A arg, ExecutionOptions options);
+```
+
+ExecutionOptions:
+* ```Timeout``` - timeout in milliseconds after which you will get TimeoutException. If set - overrides ```DefaultExecutionTimeout``` from configuration (default: -1|Infinite)
+* ```State``` - a tag to keep add-on information in overloads (default: null)
+* ```CancellationToken``` - cancellation token (Default: CancellationToken.None)
+
+Keep in mind that cancelling operation or getting timeout doesn't mean this method won't be executed, it just means we don't want to get results anymore
+
+### Send
+Executes remoting method but no waiting for the completion, just waiting until send I/O operation completed
+
+```C#
+//to execute methods without argument
+public virtual Task Send(int methodIdentity);
+public virtual Task Send(string methodIdentity);
+public virtual Task Send(int methodIdentity, SendingOptions sendingOptions);
+public virtual Task Send(string methodIdentity, SendingOptions sendingOptions);
+//to execute methods with an argument
+public virtual Task Send<T>(int methodIdentity, T arg);
+public virtual Task Send<T>(string methodIdentity, T arg);
+public virtual Task Send<T>(int methodIdentity, T arg, SendingOptions sendingOptions);
+public virtual Task Send<T>(string methodIdentity, T arg, SendingOptions sendingOptions);
+```
+
+SendingOptions:
+* ```State``` - a tag to keep add-on information in overloads (default: null)
+* ```ExpectResponse``` - if set true, ```OnRemoteExecutionException``` will trigger in case remote method exceptions  (default: false)
+* ```Channel``` (only for UDP) - channel to send remoting request (default: UdpConnection.DEFAULT_CHANNEL)
+* ```DeliveryType``` (only for UDP) - delivery type of remoting request (default: DeliveryType.ReliableOrdered)
+
+By the server side you can use Execute/Send as well
+
+### Method identity
+
+By default methods are identifies by it's name, but you can override this setting in remoting method attribute:
+```C#
+[RemotingMethod] //method identified by it's name
+[RemotingMethod(1)] //method identified by index
+[RemotingMethod("new_name")] //method identified by custom name
+```
+you can mix int and string identification, just be sure you don't have two method with same id
+
+## Callbacks / events
 
 ## Exceptions
 
