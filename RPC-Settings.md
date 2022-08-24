@@ -6,7 +6,7 @@
 
 **RpcSerializer** - serizalizer for primitives and Protobuf messages, see more [RPC Serialization](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization) (default: empty serializer)
 
-**LogManager** - Logs manager for RPC info (default: an empty one)
+**LogManager** - Logs manager for RPC info (default: Logging.LogManager.Dummy)
 
 **SessionFactory** - Your session factory (default: null)
 
