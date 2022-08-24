@@ -65,3 +65,7 @@ Trace.Assert(reversedString == "tset");
 * Send - executes remoting method but no waiting for the result, just waiting until send I/O operation completed
 
 by the server side you can you Execute/Send as well doing ```this.Send``` whenever you want
+
+Related pages:
+
+* [RPC Configuration](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Configuration)
