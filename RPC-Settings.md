@@ -16,7 +16,7 @@
 
 **CompressionThreshold** - threshold in bytes to compress your data (default: 1024)
 
-**ContextSynchronizationMode** - very important thing if you have SynchronizationContext. Post method is the best option because it will not freeze the network thread, but you must be sure your context preserve ordering of posts (Unity3D confirmed preserve). Send option will freeze the network thread what may cause some lags, but keep ordering in any context.
+**ContextSynchronizationMode** - very important thing if you have SynchronizationContext. Post method is the best option because it will not freeze the network thread, but you must be sure your context preserve ordering of posts (Unity3D confirmed preserve). Send option will freeze the network thread what may cause some lags, but keep ordering with any context. (default: Send)
 
 ## Synchronization
 
