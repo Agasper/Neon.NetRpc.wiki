@@ -28,9 +28,36 @@ public class AuthSession : AuthSessionServer
     }
 }
 ```
-There's another version of session ```AuthSessionServerAsync``` if you need asynchronous auth operation
+_There's another version of session ```AuthSessionServerAsync``` if you need asynchronous auth operation_
 
-Add ```configurationServer.AuthSessionFactory = new AuthSessionFactory()```
+Add ```configurationServer.AuthSessionFactory = new AuthSessionFactory()``` to the server configuration
 
 And now you need to call ```client.StartSessionWithAuth(object arg)``` instead of ```client.StartSessionNoAuth()```
+
+Exceptions on authentication are processed in general way (any Exception is converted to RemoteException and raised on the client)
+
+If authentication method executed without any exception, you may get the result of authentication:
+
+```C#
+//Server
+public class Session : RpcSessionImpl
+{
+    public Session(RpcSessionContext sessionContext) : base(sessionContext)
+    {
+         var authSession = sessionContext.AuthSession as AuthSession;
+         //get any info here
+    }
+}
+```
+```C#
+//Client
+public class Session : RpcSessionImpl
+{
+    public Session(RpcSessionContext sessionContext) : base(sessionContext)
+    {
+         var authSession = sessionContext.AuthSession as AuthSessionClient;
+         var result = authSession.AuthResult; //an object returned from the server
+    }
+}
+```
 
