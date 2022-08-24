@@ -32,7 +32,7 @@ Neon is supporting thread synchronization only through synchronization contexts.
 
 Neon is supporting encryption with Aes128, Aes256 ciphers. Key is set after connection established with a Diffie–Hellman key exchange protocol.
 
-To add encryption to your configuration just use **SetCipher** method with an needed algorithm
+To add encryption to your configuration just use **SetCipher** method with a needed algorithm
 
 Examples:
 ```C#
