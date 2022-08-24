@@ -41,5 +41,8 @@ or
 
 ## Network parameters
 
-RPC configuration classes have a lot of network parameters listed here [Networking configuration](https://github.com/Agasper/Neon.NetRpc/wiki/TCP-Networking-configuration)
-(https://github.com/Agasper/Neon.NetRpc/wiki/UDP-Networking-configuration)
+RPC configuration classes have a lot of network parameters listed here 
+
+[TCP Networking configuration](https://github.com/Agasper/Neon.NetRpc/wiki/TCP-Networking-configuration)
+
+[UDP Networking configuration](https://github.com/Agasper/Neon.NetRpc/wiki/UDP-Networking-configuration)
