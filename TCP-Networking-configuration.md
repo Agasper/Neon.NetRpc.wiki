@@ -12,7 +12,7 @@
 
 **ReceiveBufferSize** - Set socket receive buffer size (default: 16384)
 
-**MemoryManager** - a manager who rent us streams and arrays (default: Neon.Util.Pooling.MemoryManager.Shared)
+**MemoryManager** - a manager who provide us streams and arrays for a temporary use (default: Neon.Util.Pooling.MemoryManager.Shared)
 
 **LogManager** - log manager for network logs (default: Logging.LogManager.Dummy)
 
