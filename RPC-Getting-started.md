@@ -130,7 +130,7 @@ By default methods are identifies by it's name, but you can override this settin
 [RemotingMethod(1)] //method identified by index
 [RemotingMethod("new_name")] //method identified by custom name
 ```
-you can mix int and string identification, just be sure you don't have two method with same id
+you can mix int and string identification, just be sure you don't have two methods with the same id
 
 ## Callbacks / events
 
