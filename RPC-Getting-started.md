@@ -60,12 +60,18 @@ string reversedString = await client.Session.ExecuteAsync<string, string>("Rever
 Trace.Assert(reversedString == "tset");
 ```
 
+## Session
+
 ```client.Session``` is a your RPC session, and it has two main ways to execute remoting method:
 * Execute - executes remoting method and awaiting for the result (even it's a void method)
 * Send - executes remoting method but no waiting for the result, just waiting until send I/O operation completed
 
 by the server side you can you Execute/Send as well doing ```this.Send``` whenever you want
 
-Related pages:
+## Exceptions
+
+## Related pages
 
 * [RPC Configuration](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Configuration)
+* [RPC Authentication](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Authentication)
+* [RPC Serialization](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization)
