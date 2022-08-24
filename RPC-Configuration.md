@@ -31,6 +31,10 @@ or
 .SetCipher<Aes256>();
 ```
 
+## Authentication
+
+Neon is supporting server custom authentication, see more [RPC Authentication](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Authentication)
+
 ## Network parameters
 
 RPC configuration classes have a lot of network parameters listed here 
