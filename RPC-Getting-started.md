@@ -134,10 +134,25 @@ you can mix int and string identification, just be sure you don't have two metho
 
 ## Callbacks / events
 
+```RpcTcpServer```, ```RpcUdpServer```, ```RpcUdpClient```, ```RpcTcpClient``` have events and protected virtual methods:
+* ```OnSessionOpened``` - called when session established and ready
+* ```OnSessionClosed``` - called when session closed. Usually session bound to the connection, so if the connection closed the session closed as well.
+
+```RpcUdpClient```, ```RpcTcpClient``` have events and protected virtual methods:
+* ```OnStatusChanged``` - called when client status has changed
+
 ## Exceptions
 
-## Related pages
+Any exception raised inside of the scope of calling remote method is wrapped in ```RemoteException```. You also can throw ```RemoteException``` directly
 
-* [RPC Configuration](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Configuration)
-* [RPC Authentication](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Authentication)
-* [RPC Serialization](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization)
+## Serialization
+
+[RPC Serialization](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization)
+
+## Authentication
+
+[RPC Authentication](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization)
+
+## Detailed configuration
+
+[RPC Configuration](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Configuration)
