@@ -39,6 +39,6 @@ Neon is supporting server custom authentication, see more [RPC Authentication](h
 
 RPC configuration classes have a lot of network parameters listed here 
 
-[TCP Networking configuration](https://github.com/Agasper/Neon.NetRpc/wiki/TCP-Networking-configuration)
+[TCP Networking configuration](https://github.com/Agasper/Neon.NetRpc/wiki/Networking-configuration-TCP)
 
-[UDP Networking configuration](https://github.com/Agasper/Neon.NetRpc/wiki/UDP-Networking-configuration)
+[UDP Networking configuration](https://github.com/Agasper/Neon.NetRpc/wiki/Networking-configuration-UDP)
