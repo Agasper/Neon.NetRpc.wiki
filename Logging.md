@@ -12,7 +12,9 @@ ILogger logger = logManager.GetLogger("TestLogger");
 logger.Debug("test"); //[2022-08-25 15:56:23.348] [TestLogger] [DEBUG] test
 ```
 
-You can get/set a default (static) log manager: 
+You can set a logging severity for ```LogManager``` and ```Logger```, but the message passes the filter only if the message severity equals or more than logger or log manager severity
+
+Getting/setting a default (static) log manager: 
 ```C#
 LogManager.SetDefault(myLogManager);
 ILogger logger = LogManager.Default.GetLogger(nameof(MyClass));
@@ -77,3 +79,9 @@ public class UnityLoggingHandler : ILoggingHandler
     }
 }
 ```
+
+### Meta
+
+```LogManager```, ```Logger``` and a message may have a meta information, merged just before going to handler.
+In case there's two same keys the last one will be taken in order: ```LogManager```, ```Logger```, message
+Processing meta depends on the formatter and handler, for example ```LoggingFormatterJson``` append any meta information in the ```label``` field, but ```LoggingHandlerConsole``` drops meta
