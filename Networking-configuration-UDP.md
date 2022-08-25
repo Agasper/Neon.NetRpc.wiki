@@ -1,6 +1,6 @@
 # Common
 
-```.LogManager``` - log manager for network logs (default: Logging.LogManager.Dummy)
+```.LogManager``` - log manager for network logs, [see more](https://github.com/Agasper/Neon.NetRpc/wiki/Logging) (default: Logging.LogManager.Dummy)
 
 ```.MemoryManager``` - a manager who provide us streams and arrays for a temporary use (default: Neon.Util.Pooling.MemoryManager.Shared)
 
