@@ -66,7 +66,7 @@ Trace.Assert(reversedString == "tset");
 ```client.Session``` is a your RPC session, and it has two main ways to execute remoting method:
 
 ### Execute 
-Executes remoting method and awaiting for the result (even it's a void method). Method have different depends on method arguments and returning type
+Executes remoting method and awaiting for the result (even it's a void method). 
 
 ```C#
 //to execute void methods without arguments
@@ -124,7 +124,7 @@ By the server side you can use Execute/Send as well
 
 ### Method identity
 
-By default methods are identifies by it's name, but you can override this setting in remoting method attribute:
+By default methods are identified by it's name, but you can override this setting in remoting method attribute:
 ```C#
 [RemotingMethod] //method identified by it's name
 [RemotingMethod(1)] //method identified by index
