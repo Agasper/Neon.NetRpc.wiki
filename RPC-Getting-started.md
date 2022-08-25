@@ -135,9 +135,9 @@ you can mix int and string identification, just be sure you don't have two metho
 ### Method restrictions
 
 * Method must have zero or one argument with [one of the supporting types](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization) 
-* Method must be void or [one of the supporting return types](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization) (non-void only if allowed by ```configuration.RemotingInvocationRules```)
+* Method must be void or return [one of the supporting types](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization) (non-void only if allowed by ```configuration.RemotingInvocationRules```)
 * Method can be ```async``` and return ```Task``` or ```Task<>``` (if allowed by ```configuration.RemotingInvocationRules```)
-* Method may be private only if allowed by ```configuration.RemotingInvocationRules```
+* Method may be non-public only if allowed by ```configuration.RemotingInvocationRules```
 
 
 ## Callbacks / events
