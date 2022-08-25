@@ -14,7 +14,7 @@
 
 ```.MemoryManager``` - a manager who provide us streams and arrays for a temporary use (default: Neon.Util.Pooling.MemoryManager.Shared)
 
-```.LogManager``` - log manager for network logs (default: Logging.LogManager.Dummy)
+```.LogManager``` - log manager for network logs, [see more](https://github.com/Agasper/Neon.NetRpc/wiki/Logging) (default: Logging.LogManager.Dummy)
 
 ```.KeepAliveEnabled``` - if enabled we will send ping packets to the other peer every ```.KeepAliveInterval``` (default: true)
 
