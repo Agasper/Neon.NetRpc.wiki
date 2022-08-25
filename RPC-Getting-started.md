@@ -10,7 +10,7 @@ public class SessionFactory : ISessionFactory
     }
 }
 ```
-Session is like a network connection, but with feature to call the methods on the other side. It's gonna be active while your connection is active
+Session is like a network connection, but with a feature to call the methods on the other side. It's gonna be active while your connection is active
 
 Here the session have only one RPC method ```ReverseString``` and it will return a reversed string.
 ```C#
