@@ -1,4 +1,4 @@
-## Server
+## TCP
 
 First of all we need to create our custom server/client/connection. It's necessary to take control over a connection.
 
@@ -87,3 +87,17 @@ client.Start();
 await client.ConnectAsync("127.0.0.1", 10000);
 await (client.Connection as MyTcpConnection)?.SendChatMessage("Client", "Hello")!;
 ```
+so output:
+```
+[2022-08-25 17:38:47.587] [TcpClient] [INFO] TcpClient status changed from Disconnected to Connecting
+[2022-08-25 17:38:47.616] [TcpClient] [INFO] Starting the connection to 127.0.0.1:10000
+[2022-08-25 17:38:47.669] [TcpConnection] [INFO] #1 initialized
+[2022-08-25 17:38:47.669] [TcpConnection] [INFO] #1 initialized
+[2022-08-25 17:38:47.678] [TcpClient] [INFO] TcpClient status changed from Connecting to Connected
+[2022-08-25 17:38:47.779] [TcpConnection] [INFO] [Neon.Test.Tcp.MyTcpClient] [SENT] Client: Hello
+[2022-08-25 17:38:47.787] [TcpConnection] [INFO] [Neon.Test.Tcp.MyTcpServer] [RECEIVED] Client: Hello
+[2022-08-25 17:38:47.792] [TcpConnection] [INFO] [Neon.Test.Tcp.MyTcpServer] [SENT] Server: Message accepted
+[2022-08-25 17:38:47.794] [TcpConnection] [INFO] [Neon.Test.Tcp.MyTcpClient] [RECEIVED] Server: Message accepted
+```
+
+## UDP
