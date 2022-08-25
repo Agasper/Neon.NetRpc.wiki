@@ -132,6 +132,14 @@ By default methods are identifies by it's name, but you can override this settin
 ```
 you can mix int and string identification, just be sure you don't have two methods with the same id
 
+### Method restrictions
+
+* Method must have zero or one argument
+* Method must be void or [one of the supporting return types](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization) (void only if allowed by ```configuration.RemotingInvocationRules```)
+* Method can be ```async``` and return ```Task``` or ```Task<>``` (if allowed by ```configuration.RemotingInvocationRules```)
+* Method may be private only if allowed by ```configuration.RemotingInvocationRules```
+
+
 ## Callbacks / events
 
 ```RpcTcpServer```, ```RpcUdpServer```, ```RpcUdpClient```, ```RpcTcpClient``` have events and protected virtual methods:
