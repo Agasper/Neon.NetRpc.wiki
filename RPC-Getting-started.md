@@ -35,8 +35,10 @@ Next we need to create a server (you can use RpcUdpServer as well, but it's conf
 ```C#
 RpcTcpConfigurationServer configurationServer = new RpcTcpConfigurationServer();
 
-configurationServer.LogManager = new LogManager(LogSeverity.INFO, new LoggingHandlerConsole(new LoggingFormatterDefault()));
-configurationServer.LogManagerNetwork = new LogManager(LogSeverity.INFO, new LoggingHandlerConsole(new LoggingFormatterDefault()));
+configurationServer.LogManager = new LogManager(LogSeverity.INFO, 
+     new LoggingHandlerConsole(new LoggingFormatterDefault()));
+configurationServer.LogManagerNetwork = new LogManager(LogSeverity.INFO, 
+     new LoggingHandlerConsole(new LoggingFormatterDefault()));
 configurationServer.SessionFactory = new SessionFactory();
 
 RpcTcpServer server = new RpcTcpServer(configurationServer);
@@ -46,8 +48,10 @@ server.Listen(10000); //Listen is a non blocking method
 And we need a client to connect. In this example we will have same ```SessionFactory```, and so ```Session```, but you may have diffirent factories and sessions on different sides
 ```C#
 RpcTcpConfigurationClient configurationClient = new RpcTcpConfigurationClient();
-configurationClient.LogManager = new LogManager(LogSeverity.INFO, new LoggingHandlerConsole(new LoggingFormatterDefault()));
-configurationClient.LogManagerNetwork = new LogManager(LogSeverity.INFO, new LoggingHandlerConsole(new LoggingFormatterDefault()));
+configurationClient.LogManager = new LogManager(LogSeverity.INFO, 
+     new LoggingHandlerConsole(new LoggingFormatterDefault()));
+configurationClient.LogManagerNetwork = new LogManager(LogSeverity.INFO, 
+     new LoggingHandlerConsole(new LoggingFormatterDefault()));
 configurationClient.SessionFactory = new SessionFactory();
 
 RpcTcpClient client = new RpcTcpClient(configurationClient);
@@ -55,7 +59,8 @@ client.Start();
 //this is gonna open a connection, and establish encryption channel (if set)
 await client.OpenConnectionAsync("127.0.0.1", 10000);
 //this will create a new RpcSession without authentication
-//without starting session client will keep persistent connection, but client.Session will be null (same on the server)
+//without starting session client will keep persistent connection, 
+//but client.Session will be null (same on the server)
 //the initiator of starting session is always client
 await client.StartSessionNoAuth();
 //next we call a ReverseString and get it's results
