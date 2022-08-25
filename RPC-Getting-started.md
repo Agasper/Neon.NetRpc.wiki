@@ -55,6 +55,8 @@ client.Start();
 //this is gonna open a connection, and establish encryption channel (if set)
 await client.OpenConnectionAsync("127.0.0.1", 10000);
 //this will create a new RpcSession without authentication
+//without starting session client will keep persistent connection, but client.Session will be null (same on the server)
+//the initiator of starting session is always client
 await client.StartSessionNoAuth();
 //next we call a ReverseString and get it's results
 string reversedString = await client.Session.ExecuteAsync<string, string>("ReverseString", "test");
