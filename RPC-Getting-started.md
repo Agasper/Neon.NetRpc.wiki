@@ -96,7 +96,7 @@ ExecutionOptions:
 * ```State``` - a tag to keep add-on information in overloads (default: null)
 * ```CancellationToken``` - cancellation token (Default: CancellationToken.None)
 
-Keep in mind that cancelling operation or getting timeout doesn't mean this method won't be executed, it just means we don't want to get results anymore
+Keep in mind that cancelling operation or getting timeout exception doesn't mean this method won't be executed, it just means we don't want to get results anymore
 
 ### Send
 Executes remoting method but no waiting for the completion, just waiting until send I/O operation completed
