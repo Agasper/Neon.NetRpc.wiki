@@ -17,6 +17,19 @@ public class MyTcpServer : TcpServer
 }
 ```
 ```C#
+public class MyTcpClient : TcpClient
+{
+    public MyTcpClient(TcpConfigurationClient configuration) : base(configuration)
+    {
+    }
+
+    protected override TcpConnection CreateConnection()
+    {
+        return new MyTcpConnection(this);
+    }
+}
+```
+```C#
 public class MyTcpConnection : TcpConnection
 {
     public MyTcpConnection(TcpPeer peer) : base(peer)
@@ -29,22 +42,48 @@ public class MyTcpConnection : TcpConnection
         {
             string nickname = args.Message.ReadString();
             string message = args.Message.ReadString();
-            Console.WriteLine($"{nickname}: {message}");
+            logger.Info($"[{Parent}] [RECEIVED] {nickname}: {message}");
+
             if (!IsClientConnection)
-            {
-                RawMessage newMsg = Parent.CreateMessage();
-                newMsg.Write("Server");
-                newMsg.Write("Message accepted");
-                this.SendMessageAsync(newMsg).ContinueWith((t, msg) => { ((RawMessage) msg!).Dispose(); }, newMsg);
-            }
+                _ = SendChatMessage("Server", "Message accepted");
         }
         base.OnMessageReceived(args);
     }
+
+    public async Task SendChatMessage(string nickname, string message)
+    {
+        using (RawMessage newMsg = Parent.CreateMessage())
+        {
+            newMsg.Write(nickname);
+            newMsg.Write(message);
+            await this.SendMessageAsync(newMsg);
+            logger.Info($"[{Parent}] [SENT] {nickname}: {message}");
+        }
+    }
 }
 ```
-
 You may ask the question "Why is sending a message is asynchronous operation, but receiving is not". The answer is performance. When we receiving a message we are striving to make the network thread ASAP, to get the next message, but sending is a blocking operation, we don't want anything to block the receiving thread. Sending a message may take some (especially if connection simulation is enabled), so it's asynchronous.
+
+Remember, you're always responsible for disposing incoming and outgoing messages. If you won't do it, it will make additional stress on GC
 
 Let's create client/server and make a test
 ```C#
+TcpConfigurationServer configurationServer = new TcpConfigurationServer();
+
+configurationServer.LogManager = new LogManager(LogSeverity.INFO, 
+     new LoggingHandlerConsole(new LoggingFormatterDefault()));
+
+MyTcpServer server = new MyTcpServer(configurationServer);
+server.Start();
+server.Listen(10000); //Listen is a non blocking method
+
+TcpConfigurationClient configurationClient = new TcpConfigurationClient();
+configurationClient.LogManager = new LogManager(LogSeverity.INFO, 
+     new LoggingHandlerConsole(new LoggingFormatterDefault()));
+
+MyTcpClient client = new MyTcpClient(configurationClient);
+client.Start();
+
+await client.ConnectAsync("127.0.0.1", 10000);
+await (client.Connection as MyTcpConnection)?.SendChatMessage("Client", "Hello")!;
 ```
