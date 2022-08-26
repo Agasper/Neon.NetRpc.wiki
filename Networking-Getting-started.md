@@ -100,6 +100,24 @@ so output:
 [2022-08-25 17:38:47.794] [TcpConnection] [INFO] [Neon.Test.Tcp.MyTcpClient] [RECEIVED] Server: Message accepted
 ```
 
+## Callbacks / events
+
+```TcpClient```, ```TcpServer```, ```UdpClient```, ```UdpServer```, ```TcpConnection```, ```UdpConnection``` have protected virtual method to create a connection and control it's state
+
+* ```CreateConnection``` - this method is **not** synchronized with a context
+* ```OnConnectionOpened``` - this method is synchronized with a context
+* ```OnConnectionClosed``` - this method is synchronized with a context
+
+```TcpClient```, ```UdpClient``` have status change protected virtual method
+
+* ```OnClientStatusChanged``` - this method is synchronized with a context
+
+```TcpServer```, ```UdpServer``` have method to filter incoming connections
+
+* ```OnAcceptConnection``` - if method returns ```false``` connection will be dropped before opening. This method is **not** synchronized with a context. Returns ```true``` by default
+
+All the calls of events and RPC methods are synchronized with your context (if set), [see more](https://github.com/Agasper/Neon.NetRpc/wiki/Synchronization)
+
 ## UDP
 
 UDP working very similar to TCP, it just gives you some options how to send messages
@@ -114,3 +132,9 @@ UDP working very similar to TCP, it just gives you some options how to send mess
 **Channels**
 
 Every delivery type has 7 channels (0-7) to split traffic. For example ```UnreliableSequenced``` messages will have different sequences in different channels.
+
+## Detailed configuration
+
+[TCP Configuration](https://github.com/Agasper/Neon.NetRpc/wiki/Networking-configuration-TCP)
+
+[UDP Configuration](https://github.com/Agasper/Neon.NetRpc/wiki/Networking-configuration-UDP)
