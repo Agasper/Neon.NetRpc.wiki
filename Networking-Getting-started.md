@@ -101,3 +101,16 @@ so output:
 ```
 
 ## UDP
+
+UDP working very similar to TCP, it just gives you some options how to send messages
+
+**DeliveryType**
+
+* ```Unreliable``` - the other side may not receive the message, or receive it multiple times.
+* ```UnreliableSequenced``` - every message have sequence number increased by 1 every time. The other side will drop any messages where sequence number less or equals the last one. This method could help you to get rid of old and duplicate messages. Game servers often use it for movement synchronization.
+* ```ReliableUnordered``` - the channel with reliable delivery, but messages may come in different order.
+* ```ReliableOrdered``` - this delivery method completely repeats TCP, messages come reliably in the same order
+
+**Channels**
+
+Every delivery type has 7 channels (0-7) to split traffic. For example ```UnreliableSequenced``` messages will have different sequences in different channels.
