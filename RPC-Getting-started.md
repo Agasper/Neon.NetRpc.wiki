@@ -156,7 +156,7 @@ you can mix int and string identification, just be sure you don't have two metho
 ```RpcUdpClient```, ```RpcTcpClient``` have events and protected virtual methods:
 * ```OnStatusChanged``` - called when client status has changed
 
-All the call of events and RPC methods are synchronized with your context (if set), [see more](https://github.com/Agasper/Neon.NetRpc/wiki/Synchronization)
+All the calls of events and RPC methods are synchronized with your context (if set), [see more](https://github.com/Agasper/Neon.NetRpc/wiki/Synchronization)
 
 ## Exceptions
 
