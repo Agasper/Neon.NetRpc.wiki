@@ -170,6 +170,11 @@ Any exception raised inside of the scope of calling remote method is wrapped in 
 
 [RPC Authentication](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization)
 
+## UDP
+
+UDP works very similar to TCP, it just gives you some options how to ```Send``` rpc calls in ```SendingOptions```
+UDP classes: ```RpcUdpClient```, ```RpcUdpServer```
+
 ## Detailed configuration
 
 [RPC Configuration](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Configuration)
