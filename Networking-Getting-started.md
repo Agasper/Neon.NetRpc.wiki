@@ -120,7 +120,7 @@ All the calls of events and RPC methods are synchronized with your context (if s
 
 ## UDP
 
-UDP working very similar to TCP, it just gives you some options how to send messages
+UDP works very similar to TCP, it just gives you some options how to send messages
 
 **DeliveryType**
 
