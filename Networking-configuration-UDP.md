@@ -34,7 +34,7 @@ See more: [Neon synchronization](https://github.com/Agasper/Neon.NetRpc/wiki/Syn
 
 # Client
 
-```.AutoMtuExpand``` - (applied only to client) should we try to expand MTU after a connection established (default: true)
+```.AutoMtuExpand``` - should we try to expand MTU after a connection established (default: true)
 
 ```.MtuExpandMaxFailAttempts``` - max attempts to expand MTU in case of fail (default: 5)
 
