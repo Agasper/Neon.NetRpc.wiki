@@ -14,7 +14,7 @@
 
 ```.ConnectionTimeout``` - if no packets received within this timeout, connection considered dead (default: 10000)
 
-```.NetworkReceiveThreads``` - the amount of threads from grabs packets from the socket (default: Math.Max(1, Environment.ProcessorCount - 1))
+```.NetworkReceiveThreads``` - the amount of threads for grabbing packets from the socket (default: Math.Max(1, Environment.ProcessorCount - 1))
 
 ```.LimitMtu``` - do not expand MTU greater than this value (default: int.MaxValue)
 
