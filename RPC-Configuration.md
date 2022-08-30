@@ -4,7 +4,7 @@
 
 ```.OrderedExecutionMaxQueue``` - applied only if ```.OrderedExecution == true```, max queue size. Exceeding the size can cause RemotingException(QueueExceeded) (default: 32)
 
-```.RpcSerializer``` - serizalizer for primitives and Protobuf messages, see more in [RPC Serialization](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization) (default: empty serializer)
+```.RpcSerializer``` - serializer for primitives and Protobuf messages, see more in [RPC Serialization](https://github.com/Agasper/Neon.NetRpc/wiki/RPC-Serialization) (default: empty serializer)
 
 ```.LogManager``` - Logs manager for RPC info, [see more](https://github.com/Agasper/Neon.NetRpc/wiki/Logging) (default: Logging.LogManager.Dummy)
 
