@@ -10,7 +10,7 @@
 
 ```.SessionFactory``` - Your session factory (default: null)
 
-```.RemotingInvocationRules``` - allows you to restrict calls to some methods (default: AllowLambdaExpressions = true, AllowNonPublicMethods = true). AllowLambdaExpressions should be false if code is running with Unity3D
+```.RemotingInvocationRules``` - Configures the invocation rules (default: AllowLambdaExpressions = true, AllowNonPublicMethods = true). AllowLambdaExpressions should be **false** if code is running with Unity3D with IL2CPP backend
 
 ```.CompressionThreshold``` - threshold in bytes to compress your data (default: 1024)
 
